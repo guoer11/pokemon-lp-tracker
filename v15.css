@@ -101,3 +101,17 @@
 .v15-round-note{font-size:13px;font-weight:500;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:0 1 auto}
 .v15-round-note[hidden],.v15-share-mode .v15-round-note,.v15-card-share-mode .v15-round-note{display:none!important}
 @media(max-width:600px){.v15-deck-text{flex-direction:column;align-items:flex-start;gap:2px;overflow:hidden}.v15-deck-text>.v15-deck-name,.v15-round-note{max-width:100%}.v15-round-note{font-size:11px;line-height:1.3}}
+
+/* Restore round-note input previously hidden by fixes.css and mobile-v9.css. */
+.round.v15-open>.round-detail-v15>.round-extra{
+ display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:flex-end!important;gap:8px!important
+}
+.round.v15-open>.round-detail-v15>.round-extra>.r-note{
+ display:block!important;visibility:visible!important;flex:1 1 180px!important;width:auto!important;min-width:0!important;max-width:320px!important;margin-right:auto!important;
+ min-height:40px!important;padding:8px 12px!important;font-size:16px!important
+}
+@media(max-width:680px){
+ .round.v15-open>.round-detail-v15>.round-extra>.r-note{
+ flex:1 0 100%!important;width:100%!important;max-width:none!important;margin-right:0!important
+ }
+}
