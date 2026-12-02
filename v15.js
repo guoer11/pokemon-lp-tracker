@@ -38,7 +38,7 @@ function buildSummary(row){
   if(!summary){
     summary=document.createElement('button');
     summary.type='button';summary.className='round-summary-v15';
-    summary.innerHTML='<span class="v15-round-no"></span><span class="v15-deck-summary"><span class="v15-pokemon-pair"></span><span class="v15-deck-name"></span></span><span class="v15-result-summary"><strong></strong><small></small></span><span class="v15-chevron" aria-hidden="true">⌄</span>';
+    summary.innerHTML='<span class="v15-round-no"></span><span class="v15-deck-summary"><span class="v15-pokemon-pair"></span><span class="v15-deck-text"><span class="v15-deck-name"></span><span class="v15-round-note" hidden></span></span></span><span class="v15-result-summary"><strong></strong><small></small></span><span class="v15-chevron" aria-hidden="true">⌄</span>';
     row.insertBefore(summary,row.firstChild);
     summary.addEventListener('click',()=>{
       const report=row.closest('.report');
@@ -66,13 +66,15 @@ function updateSummary(row){
   const summary=buildSummary(row),detail=ensureDetail(row);
   if(!detail)return;
   const no=roundNumber(row),stage=String(row.dataset.stageLabel||('R'+(no||'?'))),name=(qs('.r-opponent',detail)?.value||'').trim(),images=summaryImages(row),r=summaryResult(row);
-  const key=JSON.stringify([no,stage,name,images.map(x=>x.src),r.result,r.main,r.small]);
+  const note=(qs('.r-note',detail)?.value||'').trim();
+  const key=JSON.stringify([no,stage,name,note,images.map(x=>x.src),r.result,r.main,r.small]);
   if(summary.dataset.summaryKey!==key){
     summary.dataset.summaryKey=key;
     qs('.v15-round-no',summary).textContent=stage;
     const pair=qs('.v15-pokemon-pair',summary);pair.innerHTML='';
     for(const img of images){const el=document.createElement('img');el.src=img.src;el.alt=img.alt;pair.appendChild(el)}
     qs('.v15-deck-name',summary).textContent=name||'尚未填寫對手牌組';
+    const noteEl=qs('.v15-round-note',summary);noteEl.textContent=note;noteEl.hidden=!note;noteEl.title=note;
     const resultBox=qs('.v15-result-summary',summary);
     qs('strong',resultBox).textContent=r.main;qs('small',resultBox).textContent=r.small;
   }
