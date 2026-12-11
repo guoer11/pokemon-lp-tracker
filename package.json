@@ -1,0 +1,10 @@
+{
+  "name": "pokemon-lp-tracker-browser-dependencies",
+  "version": "5.17.2",
+  "private": true,
+  "description": "Inventory for pinned browser dependencies; no npm build step.",
+  "dependencies": {
+    "@supabase/supabase-js": "2.120.0",
+    "html2canvas": "1.4.1"
+  }
+}

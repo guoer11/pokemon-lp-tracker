@@ -1,0 +1,3 @@
+# Phase 3 security hardening (2026-12-11)
+
+The browser CSP allows exact pinned external script URLs and rejects inline scripts/handlers and eval; existing inline styles and HTTPS image/connect sources remain permitted for compatibility. Supabase and html2canvas have SRI verified against npm package bytes. Selected event, deck, round and image output values are escaped; this is not a complete XSS audit. The service worker removes only its own cache namespace and skips OAuth query callbacks and sibling app paths. Weekly checks are read-only; potential historical secrets are not printed or uploaded, and do not block the site's separate Pages deployment. Dependency upgrades require reviewing CSP and SRI together. No database or login configuration was changed.

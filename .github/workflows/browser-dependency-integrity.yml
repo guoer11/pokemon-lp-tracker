@@ -1,6 +1,8 @@
 name: Verify browser dependency integrity
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '37 18 * * 0'
   push:
     branches: [main]
     paths: ['.github/workflows/browser-dependency-integrity.yml']
@@ -17,15 +19,15 @@ jobs:
           set -euo pipefail
           cd "$RUNNER_TEMP"
           verify() {
-            local pkg="$1" path="$2" url="$3" label="$4"
+            local pkg="$1" path="$2" url="$3" label="$4" expected="$5"
             local archive
             archive="$(npm pack --ignore-scripts --json "$pkg" | jq -er '.[0].filename')"
             tar -xOf "$archive" "package/$path" > npm-file.js
             curl --fail --silent --show-error --location --proto '=https' --max-time 45 "$url" -o cdn-file.js
             cmp npm-file.js cdn-file.js
-            printf '%s SRI sha384-' "$label"
-            openssl dgst -sha384 -binary cdn-file.js | openssl base64 -A
-            echo
+            actual="sha384-$(openssl dgst -sha384 -binary cdn-file.js | openssl base64 -A)"
+            test "$actual" = "$expected"
+            printf '%s SRI %s\n' "$label" "$actual"
           }
-          verify '@supabase/supabase-js@2.120.0' 'dist/umd/supabase.js' 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js' SUPABASE
-          verify 'html2canvas@1.4.1' 'dist/html2canvas.min.js' 'https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js' HTML2CANVAS
+          verify '@supabase/supabase-js@2.120.0' 'dist/umd/supabase.js' 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js' SUPABASE 'sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV'
+          verify 'html2canvas@1.4.1' 'dist/html2canvas.min.js' 'https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js' HTML2CANVAS 'sha384-ZZ1pncU3bQe8y31yfZdMFdSpttDoPmOZg2wguVK9almUodir1PghgT0eY7Mrty8H'

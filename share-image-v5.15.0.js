@@ -33,6 +33,8 @@ function loadRenderer(){
       return;
     }
     const script=document.createElement('script');
+    script.integrity='sha384-ZZ1pncU3bQe8y31yfZdMFdSpttDoPmOZg2wguVK9almUodir1PghgT0eY7Mrty8H';
+    script.crossOrigin='anonymous';
     script.src=HTML2CANVAS_URL;
     script.async=true;
     script.dataset.v515Html2canvas='1';
