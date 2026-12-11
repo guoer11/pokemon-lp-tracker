@@ -1,6 +1,6 @@
 (()=>{'use strict';
 // Single source of truth for the visible release version.
-const VERSION='V5.17.0';
+const VERSION='V5.17.1';
 window.PokemonAppVersion=VERSION;
 function render(){
   const app=document.querySelector('.app');if(!app)return;
