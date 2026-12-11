@@ -1,0 +1,31 @@
+name: Verify browser dependency integrity
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/browser-dependency-integrity.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Compare exact CDN files with npm distribution and calculate SRI
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          verify() {
+            local pkg="$1" path="$2" url="$3" label="$4"
+            local archive
+            archive="$(npm pack --ignore-scripts --json "$pkg" | jq -er '.[0].filename')"
+            tar -xOf "$archive" "package/$path" > npm-file.js
+            curl --fail --silent --show-error --location --proto '=https' --max-time 45 "$url" -o cdn-file.js
+            cmp npm-file.js cdn-file.js
+            printf '%s SRI sha384-' "$label"
+            openssl dgst -sha384 -binary cdn-file.js | openssl base64 -A
+            echo
+          }
+          verify '@supabase/supabase-js@2.120.0' 'dist/umd/supabase.js' 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js' SUPABASE
+          verify 'html2canvas@1.4.1' 'dist/html2canvas.min.js' 'https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js' HTML2CANVAS
