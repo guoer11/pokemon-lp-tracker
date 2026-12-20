@@ -19,6 +19,8 @@ jobs:
         with:
           persist-credentials: false
       - run: node tests/security-hardening.test.cjs
+      - run: node tests/report-note.test.cjs
+      - run: node tests/app-version.test.cjs
   incremental-scan:
     if: github.event_name == 'push'
     runs-on: ubuntu-latest

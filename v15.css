@@ -95,11 +95,14 @@
 }
 @media(prefers-color-scheme:dark){.report{--v15-win:#0d3329;--v15-loss:#3b191c;--v15-draw:#3a2d12;--v15-line:#2d3748}.v15-share-mode .v15-share{background:#172b4d}}
 
-/* v5.17.0: short private per-round note */
+/* Per-round note: included in share mode at the user's request. */
 .v15-deck-text{display:flex;align-items:center;gap:12px;min-width:0;flex:1}
 .v15-deck-text>.v15-deck-name{flex:0 1 auto}
 .v15-round-note{font-size:13px;font-weight:500;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:0 1 auto}
-.v15-round-note[hidden],.v15-share-mode .v15-round-note,.v15-card-share-mode .v15-round-note{display:none!important}
+.v15-round-note[hidden]{display:none!important}
+/* Share preview and PNG use the same summary; notes stay below the deck name. */
+.v15-share-mode .v15-deck-text{flex-direction:column;align-items:flex-start;gap:2px;min-width:0}
+.v15-share-mode .v15-round-note:not([hidden]){display:block!important;max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere;overflow:visible;text-overflow:clip;line-height:1.35}
 @media(max-width:600px){.v15-deck-text{flex-direction:column;align-items:flex-start;gap:2px;overflow:hidden}.v15-deck-text>.v15-deck-name,.v15-round-note{max-width:100%}.v15-round-note{font-size:11px;line-height:1.3}}
 
 /* Restore round-note input previously hidden by fixes.css and mobile-v9.css. */

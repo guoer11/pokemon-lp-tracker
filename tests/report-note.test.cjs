@@ -8,9 +8,15 @@ assert.match(app,/notes:note\|\|null/);
 assert.match(app,/notes:r.notes\|\|''/);
 assert.match(v,/name,note,images.map/);
 assert.match(v,/noteEl.textContent=note;noteEl.hidden=!note/);
-assert.match(css,/\.v15-share-mode \.v15-round-note/);
-for(const asset of ['./app.js?v=5.17.0-r2','./v15.css?v=5.17.0-r3','./v15.js?v=5.17.0-r2']){assert.ok(html.includes(asset));assert.ok(sw.includes(asset))}
-console.log('PASS: round note uses existing match storage, summary text, length limit, share privacy, cache; old event notes retained in DB');
+assert.match(css,/\.v15-round-note\[hidden\]\{display:none!important\}/);
+assert.doesNotMatch(css,/\.v15-(?:card-)?share-mode \.v15-round-note\s*[,{\s][^}]*display:none!important/);
+assert.match(css,/\.v15-share-mode \.v15-deck-text\{flex-direction:column;align-items:flex-start/);
+assert.match(css,/\.v15-share-mode \.v15-round-note:not\(\[hidden\]\)\{display:block!important;max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere/);
+for(const file of ['app.js','v15.css','v15.js']){
+ const asset=[...html.matchAll(/(?:src|href)="(\.\/[^"]+)"/g)].map(m=>m[1]).find(x=>x.startsWith('./'+file+'?v='));
+ assert.ok(asset, file+' loaded');assert.ok(sw.includes("'"+asset+"'"),file+' cached');
+}
+console.log('PASS: round note uses existing match storage, summary text, length limit, share note visibility, cache; old event notes retained in DB');
 
 assert.match(css,/\.round\.v15-open>\.round-detail-v15>\.round-extra>\.r-note\{\s*display:block!important;visibility:visible!important/);
 assert.match(css,/flex:1 0 100%!important;width:100%!important;max-width:none!important/);
